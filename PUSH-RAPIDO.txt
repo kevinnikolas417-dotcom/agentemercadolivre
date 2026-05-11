@@ -1,0 +1,63 @@
+═══════════════════════════════════════════════════════════════════════════════
+  PUSH RÁPIDO PARA GITHUB - Copie e Cole no Terminal
+═══════════════════════════════════════════════════════════════════════════════
+
+PASSO 1: Copie todos os comandos abaixo e cole no Terminal/PowerShell
+
+───────────────────────────────────────────────────────────────────────────────
+
+# Crie a pasta do projeto
+mkdir agentemercadolivre
+cd agentemercadolivre
+
+# Copie ou descompacte os arquivos aqui
+# (copie manualmente ou: tar -xzf ../monitor-mercado-livre.tar.gz)
+
+# Inicialize o git
+git init
+
+# Configure seu nome e email (primeira vez apenas)
+git config --global user.name "Kevin Nikolas"
+git config --global user.email "kevinnikolas417@gmail.com"
+
+# Adicione todos os arquivos
+git add .
+
+# Faça o commit
+git commit -m "Initial commit: Monitor Mercado Livre system - PHP + HTML"
+
+# Renomeie para main
+git branch -M main
+
+# Adicione o repositório remoto
+git remote add origin https://github.com/kevinnikolas417-dotcom/agentemercadolivre.git
+
+# Faça o push!
+git push -u origin main
+
+───────────────────────────────────────────────────────────────────────────────
+
+PASSO 2: Se o GitHub pedir autenticação:
+
+   Username: kevinnikolas417
+   Password: [Cole seu Personal Access Token aqui]
+   
+   Gere um token em: https://github.com/settings/tokens
+
+───────────────────────────────────────────────────────────────────────────────
+
+PASSO 3: Verifique no GitHub
+
+   ✅ Acesse: https://github.com/kevinnikolas417-dotcom/agentemercadolivre
+   ✅ Veja se todos os 8 arquivos estão lá
+   ✅ Confirme que config.local.php NÃO aparece (proteção!)
+
+───────────────────────────────────────────────────────────────────────────────
+
+PRÓXIMAS ATUALIZAÇÕES (após fazer mudanças):
+
+   git add .
+   git commit -m "Descrição da mudança"
+   git push
+
+═══════════════════════════════════════════════════════════════════════════════

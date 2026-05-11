@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor Mercado Livre</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #333;
+            margin: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .atualizado {
+            color: #666;
+            font-size: 14px;
+            padding: 10px 15px;
+            background: #f5f5f5;
+            border-radius: 6px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background: #efefef;
+        }
+
+        .spinner {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #667eea;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-label {
+            color: #999;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .card-value {
+            font-size: 42px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .card-subtitle {
+            color: #bbb;
+            font-size: 13px;
+        }
+
+        .tables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 20px;
+        }
+
+        .table-section {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .table-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f9f9f9;
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 1px solid #eee;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f5f5f5;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: #fafafa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-estoque-baixo {
+            background: #ffe0e0;
+            color: #d32f2f;
+        }
+
+        .badge-promoção {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .link-externo {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .link-externo:hover {
+            text-decoration: underline;
+        }
+
+        .mensagem-vazia {
+            padding: 60px 20px;
+            text-align: center;
+            color: #999;
+        }
+
+        .loading-skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            height: 20px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .alertas-box {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            max-width: 400px;
+            z-index: 1000;
+        }
+
+        .alerta {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .alerta.sucesso {
+            border-left: 4px solid #4caf50;
+        }
+
+        .alerta.erro {
+            border-left: 4px solid #f44336;
+        }
+
+        .alerta.info {
+            border-left: 4px solid #2196f3;
+        }
+
+        @media (max-width: 768px) {
+            .tables-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .tab {
+            padding: 15px 20px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: #999;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .tab.active {
+            color: #667eea;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>📊 Monitor Mercado Livre</h1>
+            </div>
+            <div class="header-actions">
+                <div class="atualizado">
+                    Atualizado: <span id="ultimo-update">-</span>
+                </div>
+                <button class="btn btn-primary" onclick="coletar()">
+                    <span id="btn-spinner" style="display: none;" class="spinner"></span>
+                    <span>🔄 Coletar Dados</span>
+                </button>
+                <button class="btn btn-secondary" onclick="exportar()">
+                    📥 Exportar
+                </button>
+            </div>
+        </header>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-label">Vendedores</div>
+                <div class="card-value" id="total-vendedores">-</div>
+                <div class="card-subtitle">Monitorados</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Promoções Ativas</div>
+                <div class="card-value" id="total-promocoes">-</div>
+                <div class="card-subtitle">Em andamento</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Estoque Baixo</div>
+                <div class="card-value" id="total-estoque-baixo" style="color: #d32f2f;">-</div>
+                <div class="card-subtitle">Itens FULL</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Alertas</div>
+                <div class="card-value" id="total-alertas">-</div>
+                <div class="card-subtitle">Não lidos</div>
+            </div>
+        </div>
+
+        <div class="tables-grid">
+            <div class="table-section">
+                <div class="table-header">🔴 Itens com Estoque Baixo</div>
+                <div id="estoque-baixo-container"></div>
+            </div>
+
+            <div class="table-section">
+                <div class="table-header">✅ Promoções Ativas</div>
+                <div id="promocoes-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="alertas-box" id="alertas-container"></div>
+
+    <script>
+        const API_BASE = '/api.php';
+        let auto_atualizar = true;
+
+        // Carregar dados ao iniciar
+        carregarDados();
+
+        // Atualizar automaticamente a cada 5 minutos
+        setInterval(() => {
+            if (auto_atualizar) {
+                carregarDados();
+            }
+        }, 5 * 60 * 1000);
+
+        async function carregarDados() {
+            try {
+                const response = await fetch(API_BASE + '/dados');
+                const dados = await response.json();
+                atualizarDashboard(dados);
+            } catch (error) {
+                console.error('Erro ao carregar dados:', error);
+                mostrarAlerta('Erro ao carregar dados', 'erro');
+            }
+        }
+
+        function atualizarDashboard(dados) {
+            // Atualizar cards
+            document.getElementById('total-vendedores').textContent = dados.vendedores?.length || 0;
+            document.getElementById('total-promocoes').textContent = dados.promocoes?.length || 0;
+            document.getElementById('total-estoque-baixo').textContent = dados.estoque_baixo?.length || 0;
+
+            // Atualizar hora
+            if (dados.atualizado_em) {
+                const data = new Date(dados.atualizado_em);
+                document.getElementById('ultimo-update').textContent = data.toLocaleString('pt-BR');
+            }
+
+            // Tabela estoque baixo
+            const estoque = dados.estoque_baixo || [];
+            if (estoque.length > 0) {
+                let html = '<table><thead><tr><th>Vendedor</th><th>Produto</th><th>Estoque</th><th>Preço</th><th>Tipo</th><th>Ação</th></tr></thead><tbody>';
+
+                estoque.slice(0, 50).forEach(item => {
+                    html += `<tr>
+                        <td><strong>${item.vendedor || 'N/A'}</strong></td>
+                        <td>${item.titulo?.substring(0, 40) || ''}<br><small>${item.item_id}</small></td>
+                        <td><span class="badge badge-estoque-baixo">${item.estoque} un</span></td>
+                        <td>R$ ${parseFloat(item.preco || 0).toFixed(2)}</td>
+                        <td><small>${item.tipo_anuncio || ''}</small></td>
+                        <td><a href="${item.url}" target="_blank" class="link-externo">Abrir</a></td>
+                    </tr>`;
+                });
+
+                html += '</tbody></table>';
+                if (estoque.length > 50) {
+                    html += `<div style="padding: 20px; text-align: center; color: #999;">+${estoque.length - 50} itens</div>`;
+                }
+
+                document.getElementById('estoque-baixo-container').innerHTML = html;
+            } else {
+                document.getElementById('estoque-baixo-container').innerHTML = '<div class="mensagem-vazia">Nenhum item com estoque baixo no momento 🎉</div>';
+            }
+
+            // Tabela promoções
+            const promocoes = dados.promocoes || [];
+            if (promocoes.length > 0) {
+                let html = '<table><thead><tr><th>Vendedor</th><th>Nome</th><th>Status</th><th>Coleta</th></tr></thead><tbody>';
+
+                promocoes.slice(0, 50).forEach(promo => {
+                    html += `<tr>
+                        <td><strong>${promo.vendedor || 'N/A'}</strong></td>
+                        <td>${promo.nome?.substring(0, 50) || promo.id || ''}</td>
+                        <td><span class="badge badge-promoção">${promo.status || 'Ativa'}</span></td>
+                        <td><small>${new Date(promo.coleta_em).toLocaleString('pt-BR')}</small></td>
+                    </tr>`;
+                });
+
+                html += '</tbody></table>';
+                if (promocoes.length > 50) {
+                    html += `<div style="padding: 20px; text-align: center; color: #999;">+${promocoes.length - 50} promoções</div>`;
+                }
+
+                document.getElementById('promocoes-container').innerHTML = html;
+            } else {
+                document.getElementById('promocoes-container').innerHTML = '<div class="mensagem-vazia">Nenhuma promoção ativa no momento</div>';
+            }
+
+            carregarAlertas();
+        }
+
+        async function coletar() {
+            const btn = document.querySelector('.btn-primary');
+            const spinner = document.getElementById('btn-spinner');
+
+            btn.disabled = true;
+            spinner.style.display = 'inline-block';
+
+            try {
+                const response = await fetch(API_BASE + '/coletar', { method: 'POST' });
+                const resultado = await response.json();
+
+                if (resultado.sucesso) {
+                    atualizarDashboard(resultado.dados);
+                    mostrarAlerta('Dados coletados com sucesso! ✨', 'sucesso');
+                } else {
+                    mostrarAlerta('Erro ao coletar dados: ' + resultado.erro, 'erro');
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                mostrarAlerta('Erro ao coletar dados', 'erro');
+            } finally {
+                btn.disabled = false;
+                spinner.style.display = 'none';
+            }
+        }
+
+        async function exportar() {
+            try {
+                const response = await fetch(API_BASE + '/exportar', { method: 'POST' });
+                const resultado = await response.json();
+
+                if (resultado.sucesso) {
+                    const link = document.createElement('a');
+                    link.href = resultado.caminho;
+                    link.download = resultado.arquivo;
+                    link.click();
+                    mostrarAlerta('Arquivo exportado com sucesso! 📥', 'sucesso');
+                } else {
+                    mostrarAlerta('Erro ao exportar: ' + resultado.erro, 'erro');
+                }
+            } catch (error) {
+                console.error('Erro:', error);
+                mostrarAlerta('Erro ao exportar dados', 'erro');
+            }
+        }
+
+        async function carregarAlertas() {
+            try {
+                const response = await fetch(API_BASE + '/alertas');
+                const resultado = await response.json();
+                document.getElementById('total-alertas').textContent = resultado.total || 0;
+            } catch (error) {
+                console.error('Erro ao carregar alertas:', error);
+            }
+        }
+
+        function mostrarAlerta(mensagem, tipo = 'info') {
+            const container = document.getElementById('alertas-container');
+            const alerta = document.createElement('div');
+            alerta.className = `alerta ${tipo}`;
+            alerta.innerHTML = `<span>${mensagem}</span>`;
+
+            container.appendChild(alerta);
+
+            setTimeout(() => {
+                alerta.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

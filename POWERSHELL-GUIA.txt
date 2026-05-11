@@ -1,0 +1,136 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                   🚀 SETUP GITHUB COM POWERSHELL                             ║
+║                                                                              ║
+║           Script Automático para Subir no GitHub em 1 clique                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+CONFIGURAÇÃO RÁPIDA:
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 PASSO 1: Abrir PowerShell como Administrador
+
+   Windows 10/11:
+   ✓ Pressione: Windows + X
+   ✓ Clique em: "Windows PowerShell (Admin)"
+
+   Ou:
+   ✓ Abra: Iniciar > PowerShell > Clique direito > Executar como administrador
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 PASSO 2: Navegar até a Pasta
+
+   Cole no PowerShell:
+
+   cd "C:\Users\raiza\OneDrive\Documentos\Claude\Projects\Agente Mercado Livre"
+
+   E pressione ENTER
+
+═══════════════════════════════════════════════════════════════════════════════
+
+⚙️  PASSO 3: Executar o Script
+
+   IMPORTANTE: Se for sua primeira vez rodando scripts PowerShell, execute:
+
+   Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+   Digite: Y (sim) e pressione ENTER quando pedir confirmação
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🚀 PASSO 4: Rodar o Script SETUP-GITHUB.ps1
+
+   Cole no PowerShell:
+
+   .\SETUP-GITHUB.ps1
+
+   E pressione ENTER
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📤 O script vai:
+
+   1. ✅ Criar pasta do projeto
+   2. ✅ Copiar todos os 8 arquivos principais
+   3. ✅ Inicializar repositório Git
+   4. ✅ Configurar seu usuário (Kevin Nikolas)
+   5. ✅ Adicionar todos os arquivos
+   6. ✅ Fazer primeiro commit
+   7. ✅ Renomear branch para 'main'
+   8. ✅ Adicionar repositório remoto do GitHub
+   9. ✅ Fazer PUSH para GitHub
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔑 Quando o GitHub Pedir Autenticação:
+
+   ✓ Username: kevinnikolas417
+
+   ✓ Password: Cole aqui seu Personal Access Token
+
+   GERAR TOKEN:
+   1. Acesse: https://github.com/settings/tokens
+   2. Clique em "Generate new token"
+   3. Selecione escopo "repo"
+   4. Copie o token
+   5. Cole no PowerShell quando pedir
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ Verificar Sucesso:
+
+   Após o script finalizar:
+   ✓ Visite: https://github.com/kevinnikolas417-dotcom/agentemercadolivre
+   ✓ Veja se todos os 8 arquivos estão lá
+   ✓ Confirme que config.local.php NÃO aparece (proteção!)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ Se der Erro:
+
+   "O arquivo SETUP-GITHUB.ps1 não pode ser carregado"
+   → Execute: Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+   → Digite: Y
+   → Tente novamente
+
+   "Git não está instalado"
+   → Baixe em: https://git-scm.com/download/win
+   → Instale normalmente
+   → Reinicie o PowerShell
+   → Tente novamente
+
+   "Acesso recusado ao GitHub"
+   → Verifique seu Personal Access Token
+   → Gere um novo em: https://github.com/settings/tokens
+   → Tente novamente
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📝 Próximas Atualizações:
+
+   Depois que o script rodar uma vez, para futuras atualizações:
+
+   1. Faça suas mudanças nos arquivos
+   2. No PowerShell, na pasta do projeto, execute:
+
+   git add .
+   git commit -m "Descrição da mudança"
+   git push
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💡 Dicas:
+
+   • O script cria uma pasta "agentemercadolivre" na mesma pasta deste arquivo
+   • Todos os arquivos do repositório ficarão em:
+     C:\Users\raiza\OneDrive\Documentos\Claude\Projects\Agente Mercado Livre\agentemercadolivre
+
+   • Seu repositório GitHub:
+     https://github.com/kevinnikolas417-dotcom/agentemercadolivre
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Pronto! Execute o script e seu código estará no GitHub em segundos! 🎉
+
+═══════════════════════════════════════════════════════════════════════════════

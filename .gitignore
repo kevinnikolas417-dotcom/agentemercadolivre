@@ -1,0 +1,28 @@
+# Configuração local (credenciais)
+config.local.php
+
+# Dados e logs
+data/
+logs/
+relatorios/
+
+# Cache e temporários
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Arquivos de SO
+Thumbs.db
+.env
+.env.local
+
+# Relatórios exportados
+*.xlsx
+*.csv
+
+# Backup
+*.bak
+*.backup

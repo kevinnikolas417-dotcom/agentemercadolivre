@@ -1,0 +1,97 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    ⚡ COMECE AGORA (5 PASSOS)                                ║
+║                                                                              ║
+║               Setup Completo do GitHub em Menos de 1 Minuto                  ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+👉 SIGA EXATAMENTE ESTES PASSOS:
+
+═══════════════════════════════════════════════════════════════════════════════
+
+1️⃣  ABRA O POWERSHELL COMO ADMIN
+
+    Windows + X → Windows PowerShell (Admin)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+2️⃣  COLE ESTE COMANDO:
+
+    cd "C:\Users\raiza\OneDrive\Documentos\Claude\Projects\Agente Mercado Livre"
+
+    Pressione ENTER
+
+═══════════════════════════════════════════════════════════════════════════════
+
+3️⃣  COPIE E COLE ESTE COMANDO (só primeira vez):
+
+    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+    Pressione ENTER
+    Digite: Y
+    Pressione ENTER
+
+═══════════════════════════════════════════════════════════════════════════════
+
+4️⃣  COPIE E COLE ESTE COMANDO:
+
+    .\SETUP-GITHUB.ps1
+
+    Pressione ENTER
+
+    ⏳ Aguarde... o script faz tudo automaticamente!
+
+═══════════════════════════════════════════════════════════════════════════════
+
+5️⃣  QUANDO O GITHUB PEDIR AUTENTICAÇÃO:
+
+    Username: kevinnikolas417
+
+    Password: [Cole seu Personal Access Token aqui]
+
+    GERAR TOKEN RÁPIDO:
+    https://github.com/settings/tokens → Generate new token → Copiar token
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ PRONTO! Seu código está no GitHub!
+
+Verifique em:
+https://github.com/kevinnikolas417-dotcom/agentemercadolivre
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 RESUMO DO QUE O SCRIPT FAZ:
+
+✓ Cria pasta do projeto
+✓ Copia todos os 8 arquivos
+✓ Inicializa Git
+✓ Faz commit
+✓ Renomeia branch para main
+✓ Adiciona repositório remoto
+✓ Faz PUSH para GitHub
+
+Tudo em um único comando! 🚀
+
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ ERRO COMUM:
+
+"O arquivo SETUP-GITHUB.ps1 não pode ser carregado"
+
+SOLUÇÃO:
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+Depois tente novamente.
+
+═══════════════════════════════════════════════════════════════════════════════
+
+💡 DICA:
+
+Se quiser entender cada passo em detalhes, leia:
+→ POWERSHELL-GUIA.txt
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Pronto! Comece pelo Passo 1 agora! 👆
+
+═══════════════════════════════════════════════════════════════════════════════
